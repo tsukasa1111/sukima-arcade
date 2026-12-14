@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="960" viewBox="0 0 375 240" fill="#fff" shape-rendering="crispEdges">
+  <defs>
+    <g id="cloud">
+      <path d="M0 18h3v-4h6V9h5V6h6V2h4V0h9v3h4v6h3V7h7v3h3v3h5v3h4v4H0Z"/>
+      <path fill="#dbf5ff" d="M0 18h13v-2h4v-2h3v2h11v-3h5v3h8v-3h4v3h3v2h8v2H0Z"/>
+    </g>
+    <path id="star" d="M4 0h1v3h1v1h3v1H6v1H5v3H4V6H3V5H0V4h3V3h1Z"/>
+  </defs>
+  <use href="#cloud" transform="translate(-12 37)"/>
+  <use href="#cloud" transform="translate(30 167) scale(-.76 .76)"/>
+  <use href="#cloud" transform="translate(111 10) scale(-.45 .45)"/>
+  <use href="#cloud" transform="translate(338 79) scale(.92)"/>
+  <use href="#cloud" transform="translate(398 202) scale(-1.7 1.7)"/>
+  <use href="#cloud" transform="translate(-13 227) scale(1.7)"/>
+  <use href="#cloud" transform="translate(254 24) scale(.6)"/>
+  <use href="#star" x="51" y="27"/>
+  <use href="#star" x="320" y="51"/>
+  <use href="#star" x="30" y="107"/>
+  <use href="#star" x="62" y="192"/>
+  <use href="#star" x="342" y="168"/>
+  <use href="#star" x="293" y="226"/>
+  <path d="M28 86h2v2h-2zM15 138h2v2h-2zM49 171h2v2h-2zM320 146h2v2h-2zM308 19h2v2h-2zM369 113h2v2h-2z"/>
+</svg>

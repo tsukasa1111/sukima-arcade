@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#efe9dc">
+ <title>わたしの一字｜一年を漢字一文字に</title>
+ <meta name="description" content="一年を表す漢字や来年の目標を、手書きの筆や活字で一文字に。ひとこと添えて和紙風の一枚を作成・保存・シェア。">
+ <link rel="icon" href="brush.svg">
+ <link rel="stylesheet" href="style.css">
+ <script defer src="ink.js"></script>
+  <!-- share -->
+  <link rel="canonical" href="https://tsukasa1111.github.io/sukima-arcade/kanji/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="すきま百貨店">
+  <meta property="og:title" content="わたしの一字｜一年を漢字一文字に">
+  <meta property="og:description" content="一年を表す漢字や来年の目標を、手書きの筆や活字で一文字に。ひとこと添えて和紙風の一枚を作成・保存・シェア。">
+  <meta property="og:url" content="https://tsukasa1111.github.io/sukima-arcade/kanji/">
+  <meta property="og:image" content="https://tsukasa1111.github.io/sukima-arcade/kanji/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="わたしの一字｜一年を漢字一文字に">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /share -->
+</head>
+<body>
+<header><a href="../">← すきま百貨店</a><span>一字帖　／　ICHIJI</span></header>
+<main>
+ <div class="headline">
+  <h1>わたしの一字<span aria-hidden="true">。</span></h1>
+  <p>あなたの一年を、ひと文字で。</p>
+ </div>
+ <div class="preview">
+  <div class="paper">
+   <canvas id="page" width="1080" height="1260" role="img" aria-label="一字のプレビュー"></canvas>
+   <div id="pad" hidden><span>ここに一文字</span></div>
+  </div>
+  <div id="drawing" hidden>
+   <button id="undo">ひと筆戻す</button><button id="clear">書き直す</button>
+  </div>
+ </div>
+ <section aria-label="一字を作る">
+  <div id="mode" class="buttons" role="group" aria-label="文字の書き方">
+   <button data-mode="text" aria-pressed="true">活字で作る</button>
+   <button data-mode="pen" aria-pressed="false">筆で書く</button>
+  </div>
+  <div id="type">
+   <label>自分の一字<input type="text" id="letter" value="挑" autocomplete="off" aria-describedby="error"></label>
+   <div id="ideas" role="group" aria-label="おすすめの文字"></div>
+  </div>
+  <p id="tip" hidden>色紙の中央に、指やマウスで書いてみよう。ゆっくり動かすと線が太くなります。</p>
+  <label>ひとこと<input type="text" id="caption" placeholder="自由にひとこと（18文字まで）" autocomplete="off"></label>
+  <div class="bottom">
+   <label>年<select id="year"></select></label>
+   <div><span>色紙</span>
+    <div id="colors" role="group" aria-label="色紙の配色">
+     <button aria-label="紅白" style="--paper:#fffaeb;--accent:#d14431"></button>
+     <button aria-label="紺と金" style="--paper:#14284a;--accent:#c99755"></button>
+     <button aria-label="桜" style="--paper:#ffe6df;--accent:#e59493"></button>
+     <button aria-label="青竹" style="--paper:#e1f0db;--accent:#60916e"></button>
+    </div>
+   </div>
+  </div>
+  <p id="error" role="alert"></p>
+  <div class="actions">
+   <button id="save">画像を保存</button><button id="share">シェア</button>
+  </div>
+  <p id="notice" role="status">入力内容は端末の中だけで画像にします。</p>
+  <textarea id="manual" aria-label="共有文" readonly hidden rows="4"></textarea>
+ </section>
+</main>
+</body>
+</html>

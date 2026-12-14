@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ドット写真館｜すきま百貨店</title>
+  <meta name="description" content="スマホの写真をレトロなドット絵に変換。4色、夕暮れ、フルカラーなどの配色と粒の大きさを選び、アイコンや元の比率でPNG保存できます。画像は端末内で処理します。">
+  <meta name="theme-color" content="#a9e4fb">
+  <link rel="icon" href="camera.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="sample.js"></script>
+  <script defer src="export.js"></script>
+  <script defer src="pixel.js"></script>
+  <!-- share -->
+  <link rel="canonical" href="https://tsukasa1111.github.io/sukima-arcade/pixel/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="すきま百貨店">
+  <meta property="og:title" content="ドット写真館｜すきま百貨店">
+  <meta property="og:description" content="スマホの写真をレトロなドット絵に変換。4色、夕暮れ、フルカラーなどの配色と粒の大きさを選び、アイコンや元の比率でPNG保存できます。画像は端末内で処理します。">
+  <meta property="og:url" content="https://tsukasa1111.github.io/sukima-arcade/pixel/">
+  <meta property="og:image" content="https://tsukasa1111.github.io/sukima-arcade/pixel/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ドット写真館｜すきま百貨店">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /share -->
+</head>
+<body>
+  <div aria-hidden="true" class="sky"></div>
+  <header>
+    <a class="home" href="../">← すきま百貨店</a>
+    <div class="brand">
+      <img src="camera.svg" alt="" width="172" height="136">
+      <h1>ドット写真館</h1>
+    </div>
+    <p>いつもの写真を、ドット絵に。</p>
+  </header>
+  <main>
+    <section class="photo" aria-label="写真のプレビュー">
+      <div class="monitor">
+        <div class="screen">
+          <canvas id="preview" aria-label="海辺の猫のドット絵" role="img"></canvas>
+        </div>
+        <div class="bar">
+          <span id="kind">サンプル</span>
+          <button type="button" id="restore" hidden>見本に戻す</button>
+          <span id="dims" aria-live="polite"></span>
+        </div>
+      </div>
+      <p id="hint" hidden>写真をドラッグするか矢印キーで位置を調整できます。</p>
+      <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif,image/heic,image/heif" hidden>
+      <button type="button" id="pick">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 17l5-5 4 4 4-5 5 5M8 8h1v1H8z"/></svg>
+        <span>写真を選ぶ</span>
+      </button>
+      <p id="privacy">画像は端末内で変換し、サーバーには送りません。</p>
+      <p id="error" role="alert"></p>
+      <noscript>変換には JavaScript を有効にしてください。</noscript>
+    </section>
+    <section class="tools" aria-label="仕上がりを選ぶ">
+      <fieldset id="colors">
+        <legend>カラーパレット</legend>
+        <div class="options">
+          <button type="button" data-palette="full" aria-pressed="true">
+            <span class="swatch" style="--a:#ff6b6b;--b:#ffdd65;--c:#54d7b1;--d:#6085eb"></span>
+            フルカラー
+          </button>
+          <button type="button" data-palette="retro" aria-pressed="false">
+            <span class="swatch" style="--a:#203d40;--b:#497955;--c:#9bb653;--d:#e3ee92"></span>
+            レトロ4色
+          </button>
+          <button type="button" data-palette="sunset" aria-pressed="false">
+            <span class="swatch" style="--a:#462465;--b:#ce5385;--c:#ff8555;--d:#ffda8b"></span>
+            夕暮れ
+          </button>
+          <button type="button" data-palette="soda" aria-pressed="false">
+            <span class="swatch" style="--a:#153269;--b:#378dda;--c:#60dcd6;--d:#efffea"></span>
+            ソーダ
+          </button>
+        </div>
+      </fieldset>
+      <fieldset id="detail">
+        <legend>ドットの粗さ</legend>
+        <div class="options">
+          <button type="button" data-dots="24" aria-pressed="false">24</button>
+          <button type="button" data-dots="48" aria-pressed="false">48</button>
+          <button type="button" data-dots="96" aria-pressed="true">96</button>
+          <button type="button" data-dots="160" aria-pressed="false">160</button>
+        </div>
+        <div class="ends" aria-hidden="true"><span>あらい</span><span>こまかい</span></div>
+      </fieldset>
+      <fieldset id="ratio">
+        <legend>画面の比率</legend>
+        <div class="options">
+          <button type="button" data-shape="icon" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/></svg>
+            アイコン
+          </button>
+          <button type="button" data-shape="photo" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20v12H2z"/></svg>
+            元の比率
+          </button>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button type="button" id="save">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13M7 10l5 5 5-5M3 15v6h18v-6"/></svg>
+          PNGで保存
+        </button>
+        <button type="button" id="share">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M6 11H3v10h18V11h-3"/></svg>
+          <span>シェア</span>
+        </button>
+      </div>
+      <p id="fallback" hidden></p>
+    </section>
+  </main>
+  <p role="status" id="status"></p>
+</body>
+</html>

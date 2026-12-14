@@ -100,3 +100,7 @@ dialog button{padding:10px 22px;color:white;background:var(--blue);border-radius
  .details{max-width:55%}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+.art.sync::before{background:repeating-linear-gradient(0deg,#ff729e 0 18px,transparent 18px 36px),repeating-linear-gradient(90deg,#ff729e 0 18px,transparent 18px 36px);opacity:.24}
+.art.circle::before{background:linear-gradient(#1c7366 1px,transparent 1px),linear-gradient(90deg,#1c7366 1px,transparent 1px);background-size:23px 23px;opacity:.17}
+.art.pixel::before{background:repeating-conic-gradient(#fff 0 25%,transparent 25% 50%) center / 38px 38px;opacity:.28}
+.art.kanji::before{background:repeating-linear-gradient(45deg,#d4ae75 0 2px,transparent 2px 15px);opacity:.35}
