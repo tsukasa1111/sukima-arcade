@@ -1,89 +1,11 @@
-<!doctype html>
-<html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0f0934">
-  <meta name="description" content="見えるのは最初の1秒だけ。感覚で5.000秒ぴったりを狙う、ひとりでも友達とも遊べるストップウォッチゲーム。">
-  <title>5秒の天才｜すきま百貨店</title>
-  <link rel="icon" href="./runner.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css">
-  <script defer src="./game.js"></script>
-  <!-- share -->
-  <link rel="canonical" href="https://tsukasa1111.github.io/sukima-arcade/five/">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="ja_JP">
-  <meta property="og:site_name" content="すきま百貨店">
-  <meta property="og:title" content="5秒の天才｜すきま百貨店">
-  <meta property="og:description" content="見えるのは最初の1秒だけ。感覚で5.000秒ぴったりを狙う、ひとりでも友達とも遊べるストップウォッチゲーム。">
-  <meta property="og:url" content="https://tsukasa1111.github.io/sukima-arcade/five/">
-  <meta property="og:image" content="https://tsukasa1111.github.io/sukima-arcade/five/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="5秒の天才｜すきま百貨店">
-  <meta name="twitter:card" content="summary_large_image">
-  <!-- /share -->
-</head>
-<body data-state="ready">
-  <header>
-    <a href="../" class="back"><span aria-hidden="true">←</span> すきま百貨店</a>
-    <div class="record">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M6 3h12v6c0 4-2.5 7-6 7s-6-3-6-7z M6 5H2v2c0 3 1.5 5 5 5m11-7h4v2c0 3-1.5 5-5 5m-5 4v5m-4 0h8"/>
-      </svg>
-      <div><span>自己ベスト<span class="detail">の誤差</span></span><strong id="best">記録なし</strong></div>
-    </div>
-  </header>
-  <main>
-    <h1 aria-label="5秒の天才">
-      <svg viewBox="0 0 91 86" aria-hidden="true">
-        <path fill="currentColor" d="M26 3H90L85 20H42L39 31H68L80 42 73 70 58 82H12L3 71 6 60H27L26 65H53L57 48H13Z"/>
-        <path fill="currentColor" d="M9 3H22L20 10H0ZM10 14H19L17 20H4Z"/>
-      </svg>
-      <span class="sr">5</span>秒<small>の</small>天才
-      <img src="./runner.svg" alt="" width="134" height="106">
-    </h1>
-
-    <section class="message" aria-live="polite" aria-atomic="true">
-      <p id="instructions">見えるのは最初の<span>1秒</span>だけ。<br>感覚で<span>5.000秒</span>ぴったりに止めよう！</p>
-      <div id="result" hidden>
-        <strong id="rank"></strong>
-        <p id="gap"></p>
-        <span id="spoken" class="sr"></span>
-      </div>
-    </section>
-
-    <div class="clock" role="group" aria-label="タイマー">
-      <div class="screen">
-        <div class="display-head">
-          <span id="signal">READY</span>
-          <span class="bolt" aria-hidden="true"></span>
-          <span id="target">GOAL <b>5.000</b></span>
-        </div>
-        <div class="readout">
-          <svg id="digits" viewBox="0 0 342 108" aria-hidden="true"></svg>
-          <span>SEC</span>
-          <span id="time" class="sr" role="timer">0.000秒</span>
-        </div>
-        <div class="ticks" aria-hidden="true"></div>
-      </div>
-    </div>
-
-    <button id="race" type="button"><span class="symbol" aria-hidden="true"></span><span id="action">スタート</span></button>
-    <div class="below">
-      <span class="key-hint"><kbd>Space</kbd> キーでも遊べます</span>
-      <button type="button" id="share" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 10H3v11h18V10h-3"/></svg>
-        <span>結果をシェア</span>
-      </button>
-      <div id="notice" role="status"></div>
-    </div>
-  </main>
-  <dialog id="copy-box" aria-labelledby="copy-title">
-    <h2 id="copy-title">結果をシェア</h2>
-    <p>下の文章を選択してコピーしてください。</p>
-    <textarea readonly aria-label="シェア用の文章" rows="9"></textarea>
-    <form method="dialog"><button>閉じる</button></form>
-  </dialog>
-</body>
-</html>
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5秒の天才｜すきま百貨店</title>
+<link rel="canonical" href="https://tsukasa1111.github.io/sukima-five/">
+<meta property="og:title" content="5秒の天才">
+<meta property="og:description" content="見えるのは最初の1秒だけ。体内時計で5.000秒ぴったりを狙おう。">
+<meta property="og:image" content="https://tsukasa1111.github.io/sukima-five/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>location.replace("../sukima-five/" + location.search + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0;url=../sukima-five/"></noscript>
+</head><body><a href="../sukima-five/">5秒の天才を開く</a></body></html>
