@@ -111,3 +111,12 @@ dialog button{padding:10px 22px;color:white;background:var(--blue);border-radius
 @media(orientation:landscape){
  .bar{padding-inline:max(0px,calc(env(safe-area-inset-left,0px) - 4vw)) max(0px,calc(env(safe-area-inset-right,0px) - 4vw))}
 }
+.art.island img{object-fit:cover;inset:0;width:100%;height:100%}
+.art.island .kind{display:none}
+@media(hover:hover){.item:hover .art.island img{transform:scale(1.05)}}
+.art.buzz::before{background:repeating-conic-gradient(#fff 0 7deg,transparent 7deg 15deg);opacity:.14}
+.art.seal::before{background:linear-gradient(#fff 11px,transparent 11px) center/22px 22px,linear-gradient(90deg,#fff 11px,transparent 11px) center/22px 22px;opacity:.39}
+.art.beat::before{background:repeating-linear-gradient(110deg,currentColor 0 2px,transparent 2px 18px)}
+.art.fan::before{background:repeating-conic-gradient(#ed3bd5 0 10deg,transparent 10deg 20deg);opacity:.2}
+@media(max-width:520px){.item:has(.island) h2{font-size:clamp(15px,4.43vw,20px)}}
+@media(max-width:389px), (min-width:521px) and (max-width:640px){.pause{display:none}}
